@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}My Notes{% endblock %}
+
+{% block content %}<center>
+<div class="card">
+
+  <div class="search-bar">
+    <form action="{{ url_for('search_notes') }}" method="get">
+      <input type="text" name="q" placeholder="Search notes by title...">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  {% if notes %}
+    <h2>Your Notes</h2>
+
+    <div class="notes-container">
+      {% for note in notes %}
+        <div class="note-card">
+          <h3>{{ note.title }}</h3>
+          <p>
+            {{ note.content[:120] }}
+            {% if note.content|length > 120 %}...{% endif %}
+          </p>
+
+          <div class="note-actions">
+            <a href="{{ url_for('viewnote', note_id=note.id) }}">View</a>
+            <a href="{{ url_for('updatenote', note_id=note.id) }}">Edit</a>
+            <form action="{{ url_for('deletenote', note_id=note.id) }}" method="post" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <p>No notes yet. Click <a href="{{ url_for('addnote') }}">Add Note</a>.</p>
+  {% endif %}
+
+</div></center>
+{% endblock %}

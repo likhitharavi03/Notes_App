@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Search{% endblock %}
+
+{% block content %}<center>
+<div class="card wide">
+
+  <!-- Search bar -->
+  <div class="search-bar">
+    <form action="{{ url_for('search_notes') }}" method="get">
+      <input
+        type="text"
+        name="q"
+        placeholder="Search notes by title..."
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <h2 class="notes-title">Your Notes</h2>
+
+  {% if notes %}
+    <div class="notes-container">
+      {% for note in notes %}
+        <div class="note-card">
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.content[:120] }}{% if note.content|length > 120 %}...{% endif %}</p>
+
+          <div class="note-actions">
+            <a href="{{ url_for('viewnote', note_id=note.id) }}">View</a>
+            <a href="{{ url_for('updatenote', note_id=note.id) }}">Edit</a>
+            <form action="{{ url_for('deletenote', note_id=note.id) }}" method="post">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% elif query %}
+    <p style="color:red; font-weight:600; text-align:center;">
+      ❌ No notes found for "{{ query }}"
+    </p>
+  {% endif %}
+
+</div>
+</center>
+{% endblock %}

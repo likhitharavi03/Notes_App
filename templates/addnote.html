@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}<center>
+<div class="card" >
+  <h3 style="text-align: center;">Add Note</h3>
+  <form method="POST">
+    <input name="title" placeholder="Title" required ><br>
+    <textarea name="content" placeholder="Content" rows="4" required ></textarea><br>
+    <button type="submit">Save</button>
+  </form>
+</div></center>
+{% endblock %}

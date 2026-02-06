@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}<center>
+<div class="card">
+<h2 style="text-align:center;">Contact Us</h2>
+<form method="POST">
+  <input name="name" name="name" placeholder="Name" required><br>
+  <input name="email" name="email" placeholder="email" required><br>
+  <textarea name="text" name="message" placeholder="Message" required></textarea><br>
+  <button type="submit">Send Message</button>
+</form>
+</center>
+{% endblock %}

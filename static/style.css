@@ -1,0 +1,249 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BASE ================= */
+body {
+    font-family: Georgia,serif, Arial, sans-serif;
+    min-height: 100vh;
+    background: url("/static/notes.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Overlay for readability */
+.container {
+    min-height: 100vh;
+    padding: 20px;
+    background: rgba(245, 249, 252, 0.6);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.85);
+    padding: 12px 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.navbar a,
+.navbar span {
+    color: white;
+    text-decoration: none;
+    margin: 6px 10px;
+    font-weight: 500;
+}
+
+/* ================= CARD (AUTO-RESIZE) ================= */
+.card {
+    width: 50%;
+    max-width: 600px;          /* controls width only */
+    height: auto;              /* auto resize by content */
+    min-height: fit-content;
+
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+
+    overflow: visible;
+}
+
+.card.wide {
+    max-width: 1000px;
+}
+
+/* Prevent text overflow */
+.card p,
+.card h1,
+.card h2,
+.card h3 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* ================= FORMS ================= */
+input,
+textarea,
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+/* ================= NOTES GRID ================= */
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+    align-items: stretch;
+}
+
+.note-card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.note-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.note-actions a {
+    color: #034910;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ================= FLASH ================= */
+.flash {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.flash.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.flash.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    color: white;
+    text-align: center;
+    padding: 16px;
+    background: rgba(0,0,0,0.8);
+}
+
+/* =================================================
+   📱 MOBILE PHONES (≤ 576px)
+================================================= */
+@media (max-width: 576px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .card {
+        margin: 15px;
+        padding: 16px;
+        max-width: 100%;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 15px;
+    }
+}
+
+/* =================================================
+   📱 TABLETS / iPAD (577px – 992px)
+================================================= */
+@media (min-width: 577px) and (max-width: 992px) {
+
+    .card {
+        max-width: 720px;
+        padding: 22px;
+    }
+
+    .card.wide {
+        max-width: 900px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+}
+
+/* =================================================
+   💻 LAPTOPS (993px – 1200px)
+================================================= */
+@media (min-width: 993px) and (max-width: 1200px) {
+
+    .container {
+        padding: 30px;
+    }
+
+    .card {
+        max-width: 900px;
+    }
+}
+
+/* =================================================
+   🖥 DESKTOP / LARGE SCREENS (1200px+)
+================================================= */
+@media (min-width: 1201px) {
+
+    .container {
+        padding: 40px;
+    }
+
+    .card {
+        max-width: 1100px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+}
